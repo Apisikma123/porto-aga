@@ -365,14 +365,14 @@ export const createFeaturedProjectCardElement = (item, idx) => {
     <div class="block select-none">
       ${mediaHtml}
       <div class="p-4 sm:p-6 md:p-7">
-        <div class="flex justify-between items-center mb-1.5 sm:mb-2">
-          <span class="eyebrow text-xs text-[#FF385C]" data-i18n="${item.tagI18n}">${item.tagFallback}</span>
-          <span class="font-mono text-xs text-[#FF385C] font-semibold" data-i18n="${item.statusI18n}">${item.statusFallback}</span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3 mb-2">
+          <span class="eyebrow text-[0.7rem] sm:text-xs text-[#FF385C] leading-snug" data-i18n="${item.tagI18n}">${item.tagFallback}</span>
+          <span class="font-mono text-[0.7rem] sm:text-xs text-[#FF385C] font-semibold leading-snug sm:text-right shrink-0" data-i18n="${item.statusI18n}">${item.statusFallback}</span>
         </div>
-        <h3 class="font-bold text-base sm:text-xl md:text-2xl text-white mb-1.5 sm:mb-2 line-clamp-1" data-i18n="${item.titleI18n}">
+        <h3 class="font-bold text-base sm:text-xl md:text-2xl text-white mb-1.5 sm:mb-2 leading-snug" data-i18n="${item.titleI18n}">
           ${item.titleFallback}
         </h3>
-        <p class="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed mb-3 sm:mb-4 max-w-xl line-clamp-2 sm:line-clamp-none break-words" style="max-width: 60ch;" data-i18n="${item.descI18n}">
+        <p class="text-[0.8125rem] sm:text-sm text-zinc-300 font-light leading-relaxed mb-3 sm:mb-4 max-w-xl line-clamp-3 sm:line-clamp-none" data-i18n="${item.descI18n}">
           ${item.descFallback}
         </p>
         <div class="flex gap-1.5 sm:gap-2 flex-wrap font-mono text-xs text-zinc-400">
@@ -446,7 +446,7 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
 
   const prevCard = cards[prevIndex];
   const nextCard = cards[currentProjectSlide];
-  const savedScrollY = window.scrollY;
+  const savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
 
   const isDesktopAnim = typeof window !== "undefined" && window.innerWidth >= 1024 && !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
 
@@ -460,7 +460,7 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
         c.classList.add("is-inactive");
         c.setAttribute("inert", "");
         c.setAttribute("aria-hidden", "true");
-        gsap.set(c, { clearProps: "transform,scale,opacity" });
+        _gsap.set(c, { clearProps: "transform,scale,opacity" });
       }
     });
 
@@ -472,7 +472,7 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
     nextCard.setAttribute("aria-hidden", "false");
 
     // Smooth Kinetic Outgoing Glide
-    gsap.fromTo(
+    _gsap.fromTo(
       prevCard,
       { opacity: 1, x: 0, scale: 1 },
       {
@@ -486,13 +486,13 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
           prevCard.classList.add("is-inactive");
           prevCard.setAttribute("inert", "");
           prevCard.setAttribute("aria-hidden", "true");
-          gsap.set(prevCard, { clearProps: "transform,scale,opacity" });
+          _gsap.set(prevCard, { clearProps: "transform,scale,opacity" });
         },
       }
     );
 
     // Elegant Incoming Directional Slide & Depth Unfurl
-    gsap.fromTo(
+    _gsap.fromTo(
       nextCard,
       { opacity: 0, x: 45 * dir, scale: 0.95 },
       {
@@ -504,32 +504,35 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
         onComplete: () => {
           nextCard.classList.remove("is-animating", "is-inactive");
           nextCard.classList.add("is-active");
-          gsap.set(nextCard, { clearProps: "transform,scale,opacity" });
+          _gsap.set(nextCard, { clearProps: "transform,scale,opacity" });
           isProjectAnimating = false;
         },
       }
     );
   } else {
+    // Activate next card FIRST so container height never collapses to 0
+    if (nextCard) {
+      nextCard.setAttribute("aria-hidden", "false");
+      nextCard.classList.remove("is-animating", "is-inactive");
+      nextCard.removeAttribute("inert");
+      nextCard.classList.add("is-active");
+      if (_gsap) _gsap.set(nextCard, { clearProps: "transform,scale,opacity" });
+    }
     cards.forEach((c, idx) => {
-      const isActive = idx === currentProjectSlide;
-      c.setAttribute("aria-hidden", isActive ? "false" : "true");
-      c.classList.remove("is-animating");
-      if (isActive) {
-        c.removeAttribute("inert");
-        c.classList.remove("is-inactive");
-        c.classList.add("is-active");
-        if (_gsap) _gsap.set(c, { clearProps: "transform,scale,opacity" });
-      } else {
-        c.setAttribute("inert", "");
-        c.classList.remove("is-active");
-        c.classList.add("is-inactive");
-      }
+      if (idx === currentProjectSlide) return;
+      c.setAttribute("aria-hidden", "true");
+      c.classList.remove("is-animating", "is-active");
+      c.setAttribute("inert", "");
+      c.classList.add("is-inactive");
     });
   }
 
-  if (Math.abs(window.scrollY - savedScrollY) > 4) {
-    window.scrollTo(0, savedScrollY);
-  }
+  requestAnimationFrame(() => {
+    const curY = window.scrollY || document.documentElement.scrollTop || 0;
+    if (Math.abs(curY - savedScrollY) > 4) {
+      window.scrollTo(0, savedScrollY);
+    }
+  });
 };
 
 window.slideProjectsCarousel = (direction, event) => {

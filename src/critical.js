@@ -694,7 +694,7 @@ export const initNavigationAndKeyboard = () => {
       e.preventDefault();
       lastKeyTime = now;
       scrollToSection(SECTION_IDS.length - 1);
-    } else if (currentSectionIndex === 3) {
+    } else if (currentSectionIndex === 4) {
       if (e.key === "ArrowLeft" && window.slideProjectsCarousel) {
         window.slideProjectsCarousel(-1);
       } else if (e.key === "ArrowRight" && window.slideProjectsCarousel) {
@@ -710,7 +710,7 @@ export const initNavigationAndKeyboard = () => {
 export const initPreloaderTimeline = () => {
   const preloaderEl = document.getElementById("web-preloader");
   if (!preloaderEl) {
-    document.body.style.overflow = "auto";
+    document.body.style.overflow = "";
     document.documentElement.classList.add("styles-ready");
     try {
       window.dispatchEvent(new CustomEvent("start3D"));
@@ -723,7 +723,7 @@ export const initPreloaderTimeline = () => {
   if (!isRealUser) {
     preloaderEl.style.display = "none";
     preloaderEl.remove();
-    document.body.style.overflow = "auto";
+    document.body.style.overflow = "";
     document.documentElement.classList.add("styles-ready");
     try {
       window.dispatchEvent(new CustomEvent("start3D"));
@@ -767,7 +767,7 @@ export const initPreloaderTimeline = () => {
     setTimeout(() => {
       preloaderEl.style.display = "none";
       preloaderEl.remove();
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
       document.documentElement.classList.add("styles-ready");
     }, 1600);
   };
