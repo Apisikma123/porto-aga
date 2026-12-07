@@ -808,6 +808,7 @@ export const initPreloaderTimeline = () => {
   };
 
   const startProgressTime = performance.now();
+  const isMobileViewport = typeof window !== "undefined" && window.innerWidth < 1024;
 
   const animStep = (now) => {
     if (launchTriggered) return;
@@ -817,24 +818,30 @@ export const initPreloaderTimeline = () => {
 
     const elapsed = now - startProgressTime;
 
-    // 1. Smooth baseline target cruise (glides towards 88% over ~1500ms)
-    const baseProgress = Math.min(0.88, Math.pow(elapsed / 1600, 0.92) * 0.88);
-    const basePct = baseProgress * 100;
-    if (basePct > targetPct && targetPct < 88) {
+    // 1. Fast initial burst (0% -> 88% in ~380ms), then asymptotic creep (88% -> 96%) waiting for real load
+    let basePct;
+    if (elapsed <= 380) {
+      const t = elapsed / 380;
+      basePct = (1 - Math.pow(1 - t, 2.6)) * 88;
+    } else {
+      basePct = 88 + 8 * (1 - Math.exp(-(elapsed - 380) / 1400));
+    }
+    if (basePct > targetPct && targetPct < 96) {
       targetPct = basePct;
     }
 
-    // 2. When 3D signals ready, glide target smoothly to 100%
-    if (window.__is3DReady && targetPct < 100) {
+    // 2. Real readiness check: desktop waits for 3D scene; mobile (2D) waits for DOM/load complete
+    const isRealReady = Boolean(window.__is3DReady) || (isMobileViewport && document.readyState === "complete" && elapsed >= 520);
+    if (isRealReady && targetPct < 100) {
       targetPct = 100;
     }
 
-    // 3. Butter-smooth monotonic progression:
-    // Guarantees visualPct moves forward steadily, never skipping or stuttering
+    // 3. Fast catch-up during burst, smooth creep near 90s, clean snap to 100%
     const diff = targetPct - visualPct;
     if (diff > 0) {
-      // At 60fps (delta ≈ 16.6ms), max step is ~0.9%, ensuring sequential number ticks
-      const step = Math.min(diff * 0.08 + 0.30, delta * 0.055);
+      const rate = elapsed <= 450 || isRealReady ? 0.24 : 0.08;
+      const maxStep = elapsed <= 450 || isRealReady ? delta * 0.35 : delta * 0.06;
+      const step = Math.min(diff * rate + 0.45, maxStep);
       visualPct = Math.min(targetPct, visualPct + step);
     }
 
@@ -846,16 +853,14 @@ export const initPreloaderTimeline = () => {
 
     updateDisplay(visualPct, currentStageText);
 
-    // 4. Trigger liftoff ONLY when visual reaches 99.5% AND 3D is verified ready (or failsafe timeout)
-    const is3DVerified = Boolean(window.__is3DReady);
+    // 4. Trigger liftoff when visual reaches 99.5% AND real load is ready (or failsafe timeout)
     const isTimedOut = (now - startProgressTime) > 3800;
 
-    if (visualPct >= 99.5 && (is3DVerified || isTimedOut)) {
+    if (visualPct >= 99.5 && (isRealReady || isTimedOut)) {
       updateDisplay(100, PRELOADER_STAGES[3].text);
       if (!isReadyForLaunch) {
         isReadyForLaunch = true;
-        // Brief 120ms ignition pause: allows plasma thrusters to flare before liftoff
-        setTimeout(triggerLaunch, 120);
+        setTimeout(triggerLaunch, 100);
       }
     } else {
       requestAnimationFrame(animStep);
