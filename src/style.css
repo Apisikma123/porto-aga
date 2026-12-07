@@ -200,9 +200,15 @@
   .body-copy {
     font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 0.935rem;
-    line-height: 1.65;
+    font-size: 0.8125rem;
+    line-height: 1.58;
     color: #d4d4d8;
+  }
+  @media (min-width: 640px) {
+    .body-copy {
+      font-size: 0.935rem;
+      line-height: 1.65;
+    }
   }
 
   /* Spatial 3D Text Container in Sync with Camera (GPU Isolated) */
@@ -450,8 +456,9 @@
   /* Unified Button & Interactive Control Border Radius (DESIGN.md standard: 12px / 0.75rem) */
   .btn-crimson,
   .btn-glass,
-  .btn-back,
-  
+  .btn-back {
+    border-radius: 0.75rem !important;
+  }
 
   /* Unified Card & Container Shape (DESIGN.md standard: 20px / 1.25rem / rounded-2xl) */
   .glass-card,
