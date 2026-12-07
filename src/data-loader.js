@@ -1084,7 +1084,7 @@ export const openProjectDetail = async (projectId) => {
         <div class="p-6 sm:p-8 font-mono text-xs sm:text-sm text-zinc-300 space-y-3 bg-gradient-to-b from-[#0b0c14] to-[#07080d]">
           <div class="flex items-center gap-2 text-zinc-400">
             <span class="text-[#DC143C] font-bold">❯</span>
-            <span class="text-emerald-400">aga@studio</span>
+            <span class="text-emerald-400">aga@projects</span>
             <span class="text-zinc-600">:</span>
             <span class="text-cyan-400">~/projects/${proj.id}</span>
             <span class="text-zinc-500">git:(<span class="text-amber-400">main</span>)</span>

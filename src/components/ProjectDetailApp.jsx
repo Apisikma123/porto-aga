@@ -201,10 +201,10 @@ export default function ProjectDetailApp() {
       <header className="fixed top-0 inset-x-0 z-40 pt-4 sm:pt-6 px-4 sm:px-6 md:px-12 flex justify-between items-center pointer-events-none">
         <a
           href="/#start"
-          className="pointer-events-auto eyebrow text-zinc-100 hover:text-white transition-colors duration-300 font-bold cursor-pointer flex items-center gap-2"
+          className="pointer-events-auto eyebrow text-zinc-100 hover:text-white transition-colors duration-300 font-bold cursor-pointer text-xs sm:text-sm"
           style={{ letterSpacing: '0.12em' }}
         >
-          <span className="text-[#DC143C]">◆</span> AGA STUDIO
+          AGA PUTRA
         </a>
 
         {/* Center Navigation Pill */}
@@ -450,7 +450,7 @@ export default function ProjectDetailApp() {
                   <div className="p-6 sm:p-8 font-mono text-xs sm:text-sm text-zinc-300 space-y-3 bg-gradient-to-b from-[#0b0c14] to-[#07080d]">
                     <div className="flex items-center gap-2 text-zinc-400">
                       <span className="text-[#DC143C] font-bold">❯</span>
-                      <span className="text-emerald-400">aga@studio</span>
+                      <span className="text-emerald-400">aga@projects</span>
                       <span className="text-zinc-600">:</span>
                       <span className="text-cyan-400">~/projects/{project.id}</span>
                       <span className="text-zinc-500">git:(<span className="text-amber-400">main</span>)</span>
