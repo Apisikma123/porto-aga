@@ -358,21 +358,21 @@ export const createFeaturedProjectCardElement = (item, idx) => {
   }
 
   const tagsHtml = item.tags
-    .map((tag) => `<span class="px-2 sm:px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/10 text-xs">${tag}</span>`)
+    .map((tag, tIdx) => `<span class="${tIdx >= 3 ? "hidden sm:inline-block " : ""}px-2 sm:px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/10 text-[0.68rem] sm:text-xs">${tag}</span>`)
     .join("\n                    ");
 
   card.innerHTML = `
     <div class="block select-none">
       ${mediaHtml}
       <div class="p-4 sm:p-6 md:p-7">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3 mb-2">
-          <span class="eyebrow text-[0.7rem] sm:text-xs text-[#FF385C] leading-snug" data-i18n="${item.tagI18n}">${item.tagFallback}</span>
-          <span class="font-mono text-[0.7rem] sm:text-xs text-[#FF385C] font-semibold leading-snug sm:text-right shrink-0" data-i18n="${item.statusI18n}">${item.statusFallback}</span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-3 mb-2">
+          <span class="eyebrow text-[0.68rem] sm:text-xs text-[#FF385C] leading-snug" data-i18n="${item.tagI18n}">${item.tagFallback}</span>
+          <span class="font-mono text-[0.68rem] sm:text-xs text-[#FF385C] font-semibold leading-snug sm:text-right shrink-0" data-i18n="${item.statusI18n}">${item.statusFallback}</span>
         </div>
-        <h3 class="font-bold text-base sm:text-xl md:text-2xl text-white mb-1.5 sm:mb-2 leading-snug" data-i18n="${item.titleI18n}">
+        <h3 class="font-bold text-[0.95rem] sm:text-xl md:text-2xl text-white mb-1.5 sm:mb-2 leading-snug line-clamp-2 sm:line-clamp-1" data-i18n="${item.titleI18n}">
           ${item.titleFallback}
         </h3>
-        <p class="text-[0.8125rem] sm:text-sm text-zinc-300 font-light leading-relaxed mb-3 sm:mb-4 max-w-xl line-clamp-3 sm:line-clamp-none" data-i18n="${item.descI18n}">
+        <p class="text-[0.8rem] sm:text-sm text-zinc-300 font-light leading-relaxed mb-3 sm:mb-4 max-w-xl line-clamp-2 sm:line-clamp-none" data-i18n="${item.descI18n}">
           ${item.descFallback}
         </p>
         <div class="flex gap-1.5 sm:gap-2 flex-wrap font-mono text-xs text-zinc-400">
