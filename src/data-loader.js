@@ -448,6 +448,11 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
   const nextCard = cards[currentProjectSlide];
   const savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
 
+  if (track && track.offsetHeight > 300) {
+    const lockedH = Math.max(track.offsetHeight, parseInt(track.style.minHeight || "0", 10));
+    track.style.minHeight = lockedH + "px";
+  }
+
   const isDesktopAnim = typeof window !== "undefined" && window.innerWidth >= 1024 && !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
 
   if (animate && prevCard && nextCard && prevCard !== nextCard && isDesktopAnim && _gsap) {
@@ -456,7 +461,7 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
 
     cards.forEach((c) => {
       if (c !== prevCard && c !== nextCard) {
-        c.classList.remove("is-active", "is-animating");
+        c.classList.remove("is-active", "is-animating", "is-slide-next", "is-slide-prev");
         c.classList.add("is-inactive");
         c.setAttribute("inert", "");
         c.setAttribute("aria-hidden", "true");
@@ -464,9 +469,9 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
       }
     });
 
-    prevCard.classList.remove("is-active", "is-inactive");
+    prevCard.classList.remove("is-active", "is-inactive", "is-slide-next", "is-slide-prev");
     prevCard.classList.add("is-animating");
-    nextCard.classList.remove("is-active", "is-inactive");
+    nextCard.classList.remove("is-active", "is-inactive", "is-slide-next", "is-slide-prev");
     nextCard.classList.add("is-animating");
     nextCard.removeAttribute("inert");
     nextCard.setAttribute("aria-hidden", "false");
@@ -513,15 +518,19 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
     // Activate next card FIRST so container height never collapses to 0
     if (nextCard) {
       nextCard.setAttribute("aria-hidden", "false");
-      nextCard.classList.remove("is-animating", "is-inactive");
+      nextCard.classList.remove("is-animating", "is-inactive", "is-slide-next", "is-slide-prev");
       nextCard.removeAttribute("inert");
       nextCard.classList.add("is-active");
+      if (animate && prevCard !== nextCard) {
+        void nextCard.offsetWidth;
+        nextCard.classList.add(dir >= 0 ? "is-slide-next" : "is-slide-prev");
+      }
       if (_gsap) _gsap.set(nextCard, { clearProps: "transform,scale,opacity" });
     }
     cards.forEach((c, idx) => {
       if (idx === currentProjectSlide) return;
       c.setAttribute("aria-hidden", "true");
-      c.classList.remove("is-animating", "is-active");
+      c.classList.remove("is-animating", "is-active", "is-slide-next", "is-slide-prev");
       c.setAttribute("inert", "");
       c.classList.add("is-inactive");
     });
