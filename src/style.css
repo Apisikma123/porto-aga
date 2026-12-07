@@ -35,14 +35,12 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     background-color: transparent !important;
     color: #f4f4f5;
-    overflow-x: hidden;
-    overflow-y: auto;
     font-family: var(--font-sans);
     position: relative;
     min-height: 100vh;
@@ -786,6 +784,11 @@
   grid-template-columns: 1fr;
   width: 100%;
   position: relative;
+}
+
+#projects-slider-frame,
+#projects-carousel-track {
+  overflow-anchor: none;
 }
 
 .carousel-card {

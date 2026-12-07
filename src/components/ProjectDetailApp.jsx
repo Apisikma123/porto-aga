@@ -392,6 +392,7 @@ export default function ProjectDetailApp() {
                 bkj: "/projects/bkj.webp",
                 "pratama-tehnik": "/projects/pratama-tehnik.webp",
                 "waja-mulia-indah": "/projects/waja-mulia-indah.webp",
+                "fastclean": "/projects/fastclean.webp",
               };
               const normId = (project.id || '').toLowerCase();
               const hasKnownImg = KNOWN_PROJECT_IMAGES[normId] || (project.previewImage && (KNOWN_PROJECT_IMAGES[project.previewImage.replace('/projects/', '').replace('.png', '').replace('.webp', '').toLowerCase()] || project.previewImage));
@@ -433,16 +434,10 @@ export default function ProjectDetailApp() {
               // Niche macOS Terminal Banner Placeholder
               return (
                 <div className="mb-8 rounded-2xl overflow-hidden border border-white/10 glass-card bg-[#0b0c14] relative select-none">
-                  {/* macOS Title Bar */}
+                  {/* Editorial Code Header */}
                   <div className="px-4 py-3 bg-[#12131e] border-b border-white/10 flex items-center justify-between font-mono text-xs text-zinc-400">
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-[#ff5f56] inline-block shadow-sm"></span>
-                      <span className="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block shadow-sm"></span>
-                      <span className="w-3 h-3 rounded-full bg-[#27c93f] inline-block shadow-sm"></span>
-                      <span className="ml-2 text-zinc-500 text-xs font-sans">Terminal</span>
-                    </div>
                     <div className="flex items-center gap-2 text-zinc-400 text-xs">
-                      <span className="text-zinc-500">zsh —</span>
+                      <span className="text-[#DC143C] font-bold">//</span>
                       <span className="text-zinc-300 font-semibold">{project.id}</span>
                       <span className="text-zinc-500">git:(<span className="text-amber-400">main</span>)</span>
                     </div>

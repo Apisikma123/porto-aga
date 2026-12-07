@@ -106,7 +106,7 @@ export let projectsData = [];
 // HORIZONTAL PROJECTS CAROUSEL CONTROLLER (Section 04)
 // ═══════════════════════════════════════════════════════════
 let currentProjectSlide = 0;
-const TOTAL_PROJECT_SLIDES = 9;
+const TOTAL_PROJECT_SLIDES = 10;
 
 export const FEATURED_PROJECTS = [
   {
@@ -164,6 +164,27 @@ export const FEATURED_PROJECTS = [
     descI18n: "projPratamaDesc",
     descFallback: "Engineered a high-converting service booking portal for an on-demand appliance repair business in Jakarta, featuring direct WhatsApp dispatch, fault diagnosis calculator, and local SEO schema.",
     tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "SEO Schema"],
+    isPhoneMockup: false,
+  },
+  {
+    id: "fastclean",
+    repoUrl: "https://github.com/Apisikma123/fastclean",
+    liveUrl: "https://fastclean.my.id/",
+    proofUrl: "https://fastclean.my.id/humans.txt",
+    imgSrc: "/projects/fastclean.webp",
+    imgAlt: "FASTCLEAN — Jasa Cleaning Service Profesional Semarang",
+    imgWidth: 1024,
+    imgHeight: 489,
+    isFeaturedBadge: true,
+    tagI18n: "projFastcleanTag",
+    tagFallback: "Commercial Service · Next.js & Cloudflare",
+    statusI18n: "projFastcleanStatus",
+    statusFallback: "Live at fastclean.my.id",
+    titleI18n: "projFastcleanTitle",
+    titleFallback: "FASTCLEAN — Cleaning Service Semarang",
+    descI18n: "projFastcleanDesc",
+    descFallback: "Built a fast, high-converting web platform for a professional cleaning service in Semarang (homes, boarding houses, apartments, offices) with Next.js, TypeScript, Tailwind CSS, and WhatsApp booking.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Cloudflare", "WhatsApp Booking"],
     isPhoneMockup: false,
   },
   {
@@ -383,9 +404,9 @@ export const renderFeaturedProjectsCarousel = () => {
       btn.type = "button";
       btn.className = "p-2 -m-1 inline-flex items-center justify-center cursor-pointer";
       btn.setAttribute("aria-label", `Slide ${idx + 1}: ${item.titleFallback}`);
-      btn.onclick = () => window.goToProjectSlide(idx);
+      btn.onclick = (e) => window.goToProjectSlide(idx, e);
       const span = document.createElement("span");
-      span.className = `carousel-dot block w-6 h-1 rounded-full transition-all ${idx === currentProjectSlide ? "active bg-[#DC143C] opacity-100" : "bg-white/20 opacity-40 hover:opacity-75"}`;
+      span.className = `carousel-dot block w-4 sm:w-6 h-1 rounded-full transition-all ${idx === currentProjectSlide ? "active bg-[#DC143C] opacity-100" : "bg-white/20 opacity-40 hover:opacity-75"}`;
       btn.appendChild(span);
       dotsContainer.appendChild(btn);
     });
@@ -425,9 +446,12 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
 
   const prevCard = cards[prevIndex];
   const nextCard = cards[currentProjectSlide];
+  const savedScrollY = window.scrollY;
 
-  if (animate && prevCard && nextCard && prevCard !== nextCard && gsap) {
-    gsap.killTweensOf(cards);
+  const isDesktopAnim = typeof window !== "undefined" && window.innerWidth >= 1024 && !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+
+  if (animate && prevCard && nextCard && prevCard !== nextCard && isDesktopAnim && _gsap) {
+    _gsap.killTweensOf(cards);
     isProjectAnimating = true;
 
     cards.forEach((c) => {
@@ -494,7 +518,7 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
         c.removeAttribute("inert");
         c.classList.remove("is-inactive");
         c.classList.add("is-active");
-        if (gsap) gsap.set(c, { clearProps: "transform,scale,opacity" });
+        if (_gsap) _gsap.set(c, { clearProps: "transform,scale,opacity" });
       } else {
         c.setAttribute("inert", "");
         c.classList.remove("is-active");
@@ -502,9 +526,17 @@ export const updateCarouselUI = (index, animate = false, explicitDirection = nul
       }
     });
   }
+
+  if (Math.abs(window.scrollY - savedScrollY) > 4) {
+    window.scrollTo(0, savedScrollY);
+  }
 };
 
-window.slideProjectsCarousel = (direction) => {
+window.slideProjectsCarousel = (direction, event) => {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
   const track = document.getElementById("projects-carousel-track");
   const cards = track ? track.querySelectorAll(".carousel-card") : [];
   const total = cards.length || TOTAL_PROJECT_SLIDES;
@@ -514,7 +546,11 @@ window.slideProjectsCarousel = (direction) => {
   updateCarouselUI(nextSlide, true, direction);
 };
 
-window.goToProjectSlide = (index) => {
+window.goToProjectSlide = (index, event) => {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
   const dir = index > currentProjectSlide ? 1 : -1;
   updateCarouselUI(index, true, dir);
 };
@@ -600,7 +636,7 @@ export const initGitHubRepos = async () => {
         </div>
         <div class="flex justify-between items-center pt-2.5 border-t border-white/5 font-mono text-[0.65rem] text-zinc-500 gap-2">
           <span class="flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${color}"></span>
+            <span class="w-1.5 h-1.5 rounded-[1px]" style="background-color: ${color}"></span>
             <span class="text-zinc-400 font-medium">${lang}</span>
           </span>
           <a
@@ -994,6 +1030,7 @@ export const openProjectDetail = async (projectId) => {
     "grow-a-garden": "/projects/grow-a-garden.webp",
     bkj: "/projects/bkj.webp",
     "waja-mulia-indah": "/projects/waja-mulia-indah.webp",
+    "fastclean": "/projects/fastclean.webp",
   };
   const hasKnownImg = KNOWN_PROJECT_IMAGES[normId] || (proj.previewImage && (KNOWN_PROJECT_IMAGES[proj.previewImage.replace('/projects/', '').replace('.png', '').replace('.webp', '').toLowerCase()] || proj.previewImage));
 
@@ -1035,14 +1072,8 @@ export const openProjectDetail = async (projectId) => {
       bannerContainer.className = "mb-8 rounded-2xl overflow-hidden border border-white/10 glass-card bg-[#0b0c14] relative shadow-md";
       bannerContainer.innerHTML = `
         <div class="px-4 py-3 bg-[#12131e] border-b border-white/10 flex items-center justify-between font-mono text-xs text-zinc-400">
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-[#ff5f56] inline-block shadow-sm"></span>
-            <span class="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block shadow-sm"></span>
-            <span class="w-3 h-3 rounded-full bg-[#27c93f] inline-block shadow-sm"></span>
-            <span class="ml-2 text-zinc-500 text-xs font-sans">Terminal</span>
-          </div>
           <div class="flex items-center gap-2 text-zinc-400 text-xs">
-            <span class="text-zinc-500">zsh —</span>
+            <span class="text-[#DC143C] font-bold">//</span>
             <span class="text-zinc-300 font-semibold">${proj.id}</span>
             <span class="text-zinc-500">git:(<span class="text-amber-400">main</span>)</span>
           </div>
@@ -1226,6 +1257,7 @@ window.renderAllViewProjects = () => {
     "grow-a-garden": "/projects/grow-a-garden.webp",
     bkj: "/projects/bkj.webp",
     "waja-mulia-indah": "/projects/waja-mulia-indah.webp",
+    "fastclean": "/projects/fastclean.webp",
   };
 
   filtered.forEach((p) => {
@@ -1254,16 +1286,11 @@ window.renderAllViewProjects = () => {
     } else {
       topPreviewHtml = `
         <div class="aspect-video w-full overflow-hidden relative flex flex-col justify-between p-3.5 font-mono select-none">
-          <!-- macOS Title Bar -->
+          <!-- Editorial Code Header -->
           <div class="flex items-center justify-between pb-2 border-b border-white/5">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56] inline-block shadow-sm"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] inline-block shadow-sm"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f] inline-block shadow-sm"></span>
-            </div>
-            <div class="text-xs text-zinc-500 flex items-center gap-1">
-              <span class="text-zinc-600">zsh —</span>
-              <span class="text-zinc-300 font-medium truncate max-w-[130px]">${p.id}</span>
+            <div class="text-xs text-zinc-500 flex items-center gap-1.5">
+              <span class="text-[#DC143C] font-bold">//</span>
+              <span class="text-zinc-300 font-medium truncate max-w-[160px]">${p.id}</span>
             </div>
             <span class="text-xs px-1.5 py-0.5 rounded bg-white/5 text-zinc-300 border border-white/10 font-mono">${p.language || 'Code'}</span>
           </div>

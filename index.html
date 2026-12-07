@@ -499,10 +499,7 @@
       <!-- Top Brand Header -->
       <div id="preloader-header" class="relative z-20 flex items-center justify-between font-mono text-[0.62rem] sm:text-xs text-zinc-500 uppercase tracking-widest border-b border-white/10 pb-4">
         <div class="flex items-center gap-2.5 text-zinc-300 font-semibold tracking-wider">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#DC143C] opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#DC143C]"></span>
-          </span>
+          <span class="inline-block w-1.5 h-3.5 bg-[#DC143C] shrink-0" aria-hidden="true"></span>
           <span class="tracking-[0.2em]">AGA PUTRA</span>
           <span class="text-[#DC143C] hidden sm:inline">/</span>
           <span class="text-zinc-400 font-normal hidden sm:inline">CREATIVE PORTFOLIO</span>
@@ -1028,8 +1025,8 @@
       <div class="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
         <!-- Bilingual Toggle (EN | ID) -->
         <div class="flex items-center gap-0.5 rounded-lg border border-white/12 bg-zinc-950/70 backdrop-blur-xl p-1 shadow-lg font-mono text-xs">
-          <button type="button" id="btn-lang-en" class="lang-btn active px-2 py-1 rounded text-xs font-semibold cursor-pointer transition-colors" onclick="window.setLanguage('en')">EN</button>
-          <button type="button" id="btn-lang-id" class="lang-btn px-2 py-1 rounded text-xs font-semibold cursor-pointer transition-colors text-zinc-400" onclick="window.setLanguage('id')">ID</button>
+          <button type="button" id="btn-lang-en" class="lang-btn active min-h-[36px] min-w-[36px] px-2.5 py-1 rounded text-xs font-semibold cursor-pointer transition-colors" onclick="window.setLanguage('en')">EN</button>
+          <button type="button" id="btn-lang-id" class="lang-btn min-h-[36px] min-w-[36px] px-2.5 py-1 rounded text-xs font-semibold cursor-pointer transition-colors text-zinc-400" onclick="window.setLanguage('id')">ID</button>
         </div>
 
         <!-- Mobile Hamburger Menu Button (Visible on Mobile/Tablet < md) -->
@@ -1037,7 +1034,7 @@
           type="button"
           id="mobile-nav-toggle"
           onclick="window.toggleMobileNav()"
-          class="md:hidden relative flex flex-col items-center justify-center w-9 h-9 rounded-lg border border-white/12 bg-zinc-950/80 backdrop-blur-xl text-zinc-300 hover:text-white hover:border-white/25 active:scale-95 transition-all duration-200 cursor-pointer p-2 z-50"
+          class="md:hidden relative flex flex-col items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-lg border border-white/12 bg-zinc-950/80 backdrop-blur-xl text-zinc-300 hover:text-white hover:border-white/25 active:scale-95 transition-all duration-200 cursor-pointer p-2 z-50 touch-manipulation"
           aria-label="Toggle navigation menu"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
@@ -1096,7 +1093,7 @@
             class="mobile-nav-link group w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/[0.04] transition-all duration-200 text-left"
           >
             <div class="flex items-center gap-3">
-              <span class="mobile-nav-indicator w-1.5 h-1.5 rounded-full bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
+              <span class="mobile-nav-indicator w-3 h-[1.5px] bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
               <span class="font-mono text-xs text-zinc-400 group-hover:text-zinc-300 tabular-nums">01</span>
               <span class="text-sm font-medium tracking-wide text-zinc-200 group-hover:text-white transition-colors" data-i18n="navStart">Start</span>
             </div>
@@ -1111,7 +1108,7 @@
             class="mobile-nav-link group w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/[0.04] transition-all duration-200 text-left"
           >
             <div class="flex items-center gap-3">
-              <span class="mobile-nav-indicator w-1.5 h-1.5 rounded-full bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
+              <span class="mobile-nav-indicator w-3 h-[1.5px] bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
               <span class="font-mono text-xs text-zinc-400 group-hover:text-zinc-300 tabular-nums">02</span>
               <span class="text-sm font-medium tracking-wide text-zinc-200 group-hover:text-white transition-colors" data-i18n="navAbout">About</span>
             </div>
@@ -1126,7 +1123,7 @@
             class="mobile-nav-link group w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/[0.04] transition-all duration-200 text-left"
           >
             <div class="flex items-center gap-3">
-              <span class="mobile-nav-indicator w-1.5 h-1.5 rounded-full bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
+              <span class="mobile-nav-indicator w-3 h-[1.5px] bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
               <span class="font-mono text-xs text-zinc-400 group-hover:text-zinc-300 tabular-nums">03</span>
               <span class="text-sm font-medium tracking-wide text-zinc-200 group-hover:text-white transition-colors" data-i18n="navExperience">Experience</span>
             </div>
@@ -1141,7 +1138,7 @@
             class="mobile-nav-link group w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/[0.04] transition-all duration-200 text-left"
           >
             <div class="flex items-center gap-3">
-              <span class="mobile-nav-indicator w-1.5 h-1.5 rounded-full bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
+              <span class="mobile-nav-indicator w-3 h-[1.5px] bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
               <span class="font-mono text-xs text-zinc-400 group-hover:text-zinc-300 tabular-nums">04</span>
               <span class="text-sm font-medium tracking-wide text-zinc-200 group-hover:text-white transition-colors" data-i18n="navActivity">Activity</span>
             </div>
@@ -1156,7 +1153,7 @@
             class="mobile-nav-link group w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/[0.04] transition-all duration-200 text-left"
           >
             <div class="flex items-center gap-3">
-              <span class="mobile-nav-indicator w-1.5 h-1.5 rounded-full bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
+              <span class="mobile-nav-indicator w-3 h-[1.5px] bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
               <span class="font-mono text-xs text-zinc-400 group-hover:text-zinc-300 tabular-nums">05</span>
               <span class="text-sm font-medium tracking-wide text-zinc-200 group-hover:text-white transition-colors" data-i18n="navProjects">Projects</span>
             </div>
@@ -1171,7 +1168,7 @@
             class="mobile-nav-link group w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/[0.04] transition-all duration-200 text-left"
           >
             <div class="flex items-center gap-3">
-              <span class="mobile-nav-indicator w-1.5 h-1.5 rounded-full bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
+              <span class="mobile-nav-indicator w-3 h-[1.5px] bg-[#DC143C] opacity-0 scale-0 transition-all duration-200"></span>
               <span class="font-mono text-xs text-zinc-400 group-hover:text-zinc-300 tabular-nums">06</span>
               <span class="text-sm font-medium tracking-wide text-zinc-200 group-hover:text-white transition-colors" data-i18n="navContact">Contact</span>
             </div>
@@ -1319,7 +1316,7 @@
       <!-- ─── SECTION 01: HERO (UI on LEFT / Tesseract on RIGHT) ─── -->
       <section
         id="start"
-        class="relative flex min-h-[100svh] items-center px-5 sm:px-6 md:px-10 pt-24 sm:pt-28 pb-12 sm:pb-16 justify-start"
+        class="relative flex min-h-[100dvh] lg:min-h-[100svh] items-center px-5 sm:px-6 md:px-10 pt-24 sm:pt-28 pb-12 sm:pb-16 justify-start"
       >
         <div class="section-content spatial-text-3d w-full lg:w-7/12 max-w-xl text-left" data-reveal>
           <div class="mb-2 sm:mb-3 flex items-center gap-2 font-mono text-xs font-semibold text-[#DC143C]">
@@ -1368,7 +1365,7 @@
       <!-- ─── SECTION 02: ABOUT (UI on RIGHT / Tesseract on LEFT) ─── -->
       <section
         id="about"
-        class="relative flex min-h-[100svh] items-center px-5 sm:px-6 md:px-10 pt-20 sm:pt-24 md:pt-28 pb-10 sm:pb-14 md:pb-16 justify-end overflow-hidden"
+        class="relative flex lg:min-h-[100svh] items-center px-5 sm:px-6 md:px-10 py-14 sm:py-16 lg:pt-28 lg:pb-16 justify-end overflow-hidden"
       >
         <div class="hidden lg:block lg:w-6/12 pointer-events-none" aria-hidden="true"></div>
 
@@ -1427,7 +1424,7 @@
       <!-- ─── SECTION 03: EXPERIENCE (UI on LEFT / Tesseract on RIGHT) ─── -->
       <section
         id="experience"
-        class="relative flex min-h-[100svh] items-center px-5 sm:px-6 md:px-10 py-12 sm:py-16 md:py-20 justify-start overflow-hidden"
+        class="relative flex lg:min-h-[100svh] items-center px-5 sm:px-6 md:px-10 py-14 sm:py-16 lg:py-20 justify-start overflow-hidden"
       >
         <div class="section-content spatial-text-3d w-full lg:w-7/12 max-w-xl relative z-10" data-reveal>
           <div class="mb-1 sm:mb-2 flex items-center gap-2 font-mono text-xs font-semibold text-[#DC143C]">
@@ -1486,7 +1483,7 @@
       <!-- ─── SECTION 04: DEDICATED ACTIVITY SECTION (Full High-Definition Floating Card) ─── -->
       <section
         id="activity"
-        class="relative flex min-h-[100svh] items-center justify-center px-5 sm:px-6 md:px-10 pt-20 sm:pt-28 pb-16 sm:pb-20 max-w-6xl mx-auto overflow-hidden"
+        class="relative flex lg:min-h-[100svh] items-center justify-center px-5 sm:px-6 md:px-10 py-14 sm:py-16 lg:pt-28 lg:pb-20 max-w-6xl mx-auto overflow-hidden"
       >
         <div class="section-content spatial-text-3d w-full" data-reveal>
           <header class="mb-3 sm:mb-4 md:mb-5 text-center max-w-2xl mx-auto">
@@ -1586,7 +1583,7 @@
       <!-- ─── SECTION 05: PROJECTS CAROUSEL (Horizontal Showcase) ─── -->
       <section
         id="projects"
-        class="relative flex flex-col justify-center min-h-[100svh] px-4 sm:px-6 md:px-10 pt-16 sm:pt-20 pb-12 sm:pb-20 max-w-6xl mx-auto overflow-hidden"
+        class="relative flex flex-col justify-center lg:min-h-[100svh] px-4 sm:px-6 md:px-10 py-14 sm:py-16 lg:pt-20 lg:pb-20 max-w-6xl mx-auto overflow-hidden"
       >
         <div class="section-content spatial-text-3d w-full relative z-10 my-auto" data-reveal>
           <header class="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3.5 sm:gap-4">
@@ -1601,43 +1598,43 @@
               </h2>
             </div>
 
-            <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 w-full sm:w-auto shrink-0">
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3 w-full sm:w-auto shrink-0">
               <!-- Minimalist Slider Controls -->
               <div id="carousel-counter-container" class="flex items-center border border-white/10 rounded-xl bg-zinc-950/80 backdrop-blur-md p-1 shadow-sm shrink-0 whitespace-nowrap">
                 <button
                   type="button"
                   id="carousel-prev-btn"
-                  onclick="window.slideProjectsCarousel(-1)"
+                  onclick="window.slideProjectsCarousel(-1, event)"
                   aria-label="Previous Project"
-                  class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation shrink-0"
+                  class="w-11 h-11 sm:w-8 sm:h-8 rounded-lg inline-flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 active:scale-95 transition-colors cursor-pointer touch-manipulation shrink-0"
                 >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
-                <span id="carousel-counter" class="font-mono text-xs text-zinc-300 px-2 sm:px-2.5 select-none tabular-nums font-semibold leading-none whitespace-nowrap inline-block text-center min-w-[3.25rem]">1 / 5</span>
+                <span id="carousel-counter" class="font-mono text-xs text-zinc-300 px-2 sm:px-2.5 select-none tabular-nums font-semibold leading-none whitespace-nowrap inline-block text-center min-w-[3.25rem]">1 / 10</span>
                 <button
                   type="button"
                   id="carousel-next-btn"
-                  onclick="window.slideProjectsCarousel(1)"
+                  onclick="window.slideProjectsCarousel(1, event)"
                   aria-label="Next Project"
-                  class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation shrink-0"
+                  class="w-11 h-11 sm:w-8 sm:h-8 rounded-lg inline-flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 active:scale-95 transition-colors cursor-pointer touch-manipulation shrink-0"
                 >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
               </div>
 
               <a
                 href="/projects.html"
-                class="rounded-xl bg-white/5 hover:bg-[#DC143C] border border-white/10 hover:border-transparent text-white px-2.5 sm:px-4 py-2 sm:py-2.5 inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all font-mono text-[0.72rem] sm:text-xs uppercase tracking-wider group cursor-pointer touch-manipulation leading-none shrink-0 whitespace-nowrap"
+                class="rounded-xl bg-white/5 hover:bg-[#DC143C] border border-white/10 hover:border-transparent text-white px-3 sm:px-4 min-h-[44px] sm:min-h-0 py-2.5 inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-all font-mono text-[0.72rem] sm:text-xs uppercase tracking-wider group cursor-pointer touch-manipulation leading-none shrink-0 whitespace-nowrap"
               >
                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                <span data-i18n="exploreAllProjects">All Works (18 Projects)</span>
+                <span data-i18n="exploreAllProjects">All Works (21 Projects)</span>
                 <svg class="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
             </div>
           </header>
 
-          <!-- 8 Featured Projects Slider (Smooth Hardware-Accelerated Sliding Track) -->
-          <div id="projects-slider-frame" class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-2xl min-h-[380px] sm:min-h-[440px]">
+          <!-- Featured Projects Slider (Smooth Hardware-Accelerated Sliding Track) -->
+          <div id="projects-slider-frame" class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-2xl min-h-0 sm:min-h-[420px]">
             <div
               id="projects-carousel-track"
               class="w-full relative overflow-hidden"
@@ -1648,7 +1645,7 @@
 
           <!-- Carousel Quick Dots & Navigation Hint -->
           <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 mt-4 sm:mt-6 pt-2">
-            <div class="flex items-center gap-1.5" id="carousel-dots-container">
+            <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5" id="carousel-dots-container">
               <button type="button" onclick="window.goToProjectSlide(0)" class="p-2 -m-1 inline-flex items-center justify-center cursor-pointer" aria-label="Lihat slide 1: GEN LABS — Interactive Science & Physics Simulation">
                 <span class="carousel-dot active block w-6 h-1 rounded-full bg-[#DC143C] opacity-100 transition-all"></span>
               </button>
@@ -1686,7 +1683,7 @@
       <!-- ─── SECTION 06: CONTACT (Initiation Dialogue) ─── -->
       <section
         id="contact"
-        class="relative flex flex-col justify-center min-h-[100svh] px-6 md:px-10 pt-28 pb-20 max-w-4xl mx-auto text-center overflow-hidden"
+        class="relative flex flex-col justify-center lg:min-h-[100svh] px-6 md:px-10 py-14 sm:py-16 lg:pt-28 lg:pb-20 max-w-4xl mx-auto text-center overflow-hidden"
       >
         <div class="section-content spatial-text-3d my-auto py-4 sm:py-6" data-reveal>
           <div class="mb-4 flex items-center justify-center gap-2 font-mono text-xs font-semibold text-[#DC143C]">
@@ -1741,7 +1738,7 @@
       <!-- ─── SECTION 07: FULL-PAGE FOOTER ARCHITECTURE (Dedicated) ─── -->
       <section
         id="footer"
-        class="relative flex flex-col justify-between min-h-[100svh] px-5 sm:px-6 md:px-10 pt-20 sm:pt-24 md:pt-28 pb-8 sm:pb-12 md:pb-16 max-w-6xl mx-auto overflow-hidden"
+        class="relative flex flex-col justify-between lg:min-h-[100svh] px-5 sm:px-6 md:px-10 pt-14 pb-10 lg:pt-28 lg:pb-16 max-w-6xl mx-auto overflow-hidden"
       >
         <!-- Top Editorial Masthead & Identity -->
         <div class="section-content spatial-text-3d w-full" data-reveal>

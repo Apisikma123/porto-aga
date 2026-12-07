@@ -25,6 +25,32 @@
     "readme": "# 🧪 GEN LABS — Interactive Precision Science & Physics Simulation Platform\n\n<div align=\"center\">\n\n[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org)\n[![WebGL](https://img.shields.io/badge/WebGL-60_FPS_Physics-blueviolet?style=for-the-badge&logo=webgl&logoColor=white)](https://threejs.org)\n[![AI Tutor](https://img.shields.io/badge/AI_Tutor-Tanya_AI-emerald?style=for-the-badge)](https://github.com/Apisikma123)\n\n<br/>\n\n**GEN LABS** adalah platform laboratorium sains interaktif revolusioner yang membuktikan rumus sains secara langsung di layar melalui simulasi fisika 60 FPS real-time, manipulasi variabel seketika, dan bimbingan interaktif **Tanya AI**.\n\n</div>\n\n---\n\n## 🌟 Mengapa GEN LABS?\n\nPembelajaran sains konvensional sering kali abstrak dan terbatas pada buku teks. GEN LABS mengubah teori menjadi eksperimen visual yang nyata:\n- **Eksperimen Langsung di Layar**: Siswa dan mahasiswa dapat mengubah angka variabel dan melihat hasil kalkulasi fisika seketika.\n- **60 FPS Hardware-Accelerated Physics**: Animasi dan kalkulasi lintasan partikel, gaya gerak, dan kurva fungsi yang mulus tanpa lag.\n- **Tanya AI (Interactive Step-by-Step AI Guide)**: Mentor cerdas terintegrasi yang menjelaskan alasan di balik setiap fenomena fisis secara terstruktur.\n\n---\n\n## 🔬 5 Pilar Lab Terpadu\n\n1. **Fisika (Physics Lab)**: Simulasi kinematika, dinamika Newton ($a = F/m$), gravitasi, dan mekanika gelombang.\n2. **Matematika (Math Lab)**: Visualisasi fungsi kuadrat ($y = ax^2 + bx + c$), trigonometri interaktif, dan kalkulus diferensial visual.\n3. **Ekonomi (Econ Lab)**: Simulasi kurva penawaran & permintaan kuantitatif ($Q_d = Q_s \\to P^*$).\n4. **Informatika (Computer Science Lab)**: Kompleksitas algoritma visual ($O(n \\log n)$), struktur data graf, dan arsitektur gerbang logika.\n5. **Kimia (Chemistry Lab)**: Simulasi ikatan molekul, stoikiometri reaksi, dan kesetimbangan kimia.\n\n---\n\n## 💻 Tech Stack\n\n- **Frontend & App Framework**: Next.js / React 19, TypeScript\n- **Graphics & Simulation**: Three.js, Canvas API 60 FPS, GSAP\n- **Styling**: Tailwind CSS v4 (Dark Sci-Fi & Emerald Theme)\n- **AI Engine**: Streaming LLM integration untuk Tanya AI\n\n---\n\n## 👨‍💻 Author & Repository\n- **Author:** Muhammad Aga Putra ([@Apisikma123](https://github.com/Apisikma123))\n- **Repository:** [Apisikma123/gen-labs](https://github.com/Apisikma123/gen-labs)"
   },
   {
+    "id": "fastclean",
+    "name": "fastclean",
+    "displayName": "FASTCLEAN — Cleaning Service Profesional Semarang",
+    "category": "Commercial Service & Web",
+    "categoryTag": "Frontend",
+    "featured": true,
+    "previewImage": "/projects/fastclean.webp",
+    "liveUrl": "https://fastclean.my.id/",
+    "proofUrl": "https://fastclean.my.id/humans.txt",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cloudflare",
+      "WhatsApp Booking"
+    ],
+    "description": "Website resmi jasa cleaning service profesional FASTCLEAN untuk rumah, kost, apartemen, hingga perkantoran di Semarang dan sekitarnya, dibangun dengan Next.js, TypeScript, Tailwind CSS, dan Cloudflare.",
+    "descriptionEn": "Official website for FASTCLEAN professional cleaning service serving homes, boarding houses, apartments, and offices in Semarang, built with Next.js, TypeScript, Tailwind CSS, and Cloudflare.",
+    "language": "TypeScript",
+    "html_url": "https://github.com/Apisikma123/fastclean",
+    "stargazers_count": 0,
+    "updated_at": "2026-12-07T04:00:00Z",
+    "hasReadme": true,
+    "readme": "# fastclean\n\nWebsite resmi **FASTCLEAN** — Jasa Cleaning Service Profesional di Semarang dan sekitarnya ([fastclean.my.id](https://fastclean.my.id/)).\n\n**Server Proof:** [https://fastclean.my.id/humans.txt](https://fastclean.my.id/humans.txt)\n\n## Layanan\n- Solusi cleaning service profesional untuk rumah, kost, apartemen, hingga perkantoran di Semarang dan sekitarnya.\n- Pemesanan langsung terintegrasi via WhatsApp.\n\n## Tech Stack\n- **Framework:** Next.js & TypeScript\n- **Styling:** Tailwind CSS\n- **Hosting & Edge:** Cloudflare Pages\n\n## Author & Repository\n- **Developer:** Aga ([@Apisikma123](https://github.com/Apisikma123))\n- **Repository:** [Apisikma123/fastclean](https://github.com/Apisikma123/fastclean)"
+  },
+  {
     "id": "waja-mulia-indah",
     "name": "waja-mulia-indah",
     "displayName": "PT. Waja Mulia Indah — Industrial Metal Supplier & Maintenance",
