@@ -31,7 +31,8 @@ report-*.json
 *.jpg
 !public/**/*.jpg
 !public/**/*.webp
-scripts/
+scripts/*
+!scripts/prerender-seo.mjs
 
 # Environment Variables & Secrets Protection
 .env
