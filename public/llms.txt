@@ -1,0 +1,27 @@
+# Muhammad Aga Putra Portfolio (porto-aga.vercel.app)
+
+> Personal Software Engineer & Frontend Specialist portfolio of Muhammad Aga Putra (@Apisikma123).
+
+## Penting: Pemisahan Entitas & Harga
+- **Situs ini (`https://porto-aga.vercel.app/`)** adalah portofolio personal dan rekam jejak engineering milik Muhammad Aga Putra untuk rekrutmen dan kontrak pengembangan perangkat lunak khusus (bukan daftar paket standar UMKM).
+- **Layanan resmi pembuatan website UMKM dan bisnis (`Web by Aga`)** berlokasi di `https://web-by-aga.vercel.app/`, dengan daftar harga resmi di `https://web-by-aga.vercel.app/harga-pembuatan-website`.
+
+## Paket Resmi Web by Aga (Siap Online Tahun Pertama)
+- Website Mini: Rp200.000 (jasa Rp99.000 + Pin Maps & QR Rp61.000 + domain .my.id Rp40.000 + Cloudflare Static Rp0)
+- Menu Digital + QR: Rp290.000
+- Booking WhatsApp Lite: Rp390.000
+- Profil Usaha (Company Profile): Rp490.000
+- Website Portofolio: Rp490.000
+- Katalog Produk: Rp540.000
+- Kost & Rental: Rp540.000
+- Paket Digital Lengkap: Rp700.000
+- Custom Web Application: Mulai Rp1.940.000 (jasa mulai Rp1.500.000 + Server Pro cPanel Rp400.000/thn + .my.id Rp40.000)
+- Perpanjangan .my.id + DNS tahun ke-2+: Rp60.000/tahun. Tanpa kewajiban biaya bulanan untuk 8 paket statis.
+
+## Tautan Resmi Web by Aga
+- Website Utama: https://web-by-aga.vercel.app/
+- Daftar Harga Resmi: https://web-by-aga.vercel.app/harga-pembuatan-website
+- Jasa Website UMKM: https://web-by-aga.vercel.app/jasa-website-umkm
+- Jasa Company Profile: https://web-by-aga.vercel.app/jasa-website-company-profile
+- Jasa Katalog Produk: https://web-by-aga.vercel.app/jasa-website-katalog-produk
+- Tentang Web by Aga: https://web-by-aga.vercel.app/tentang
