@@ -93,11 +93,11 @@
     />
     <meta name="author" content="Muhammad Aga Putra" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <link rel="canonical" href="https://porto-aga.vercel.app/projects.html" />
+    <link rel="canonical" href="https://porto-aga.vercel.app/projects" />
 
     <!-- Open Graph & Social Cards -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://porto-aga.vercel.app/projects.html" />
+    <meta property="og:url" content="https://porto-aga.vercel.app/projects" />
     <meta property="og:title" content="Projects &amp; Repositories | Muhammad Aga Putra" />
     <meta
       property="og:description"
@@ -156,9 +156,10 @@
       "@type": "CollectionPage",
       "name": "Katalog Proyek & Repositori — Muhammad Aga Putra",
       "description": "Kumpulan repositori dan proyek software engineering oleh Muhammad Aga Putra.",
-      "url": "https://porto-aga.vercel.app/projects.html",
+      "url": "https://porto-aga.vercel.app/projects",
       "creator": {
         "@type": "Person",
+        "@id": "https://porto-aga.vercel.app/#person",
         "name": "Muhammad Aga Putra",
         "url": "https://porto-aga.vercel.app/"
       }
@@ -189,7 +190,7 @@
         <a href="/#start" class="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-400 hover:text-white transition-colors">Start</a>
         <a href="/#about" class="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-400 hover:text-white transition-colors">About</a>
         <a href="/#activity" class="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-400 hover:text-white transition-colors">Activity</a>
-        <a href="/projects.html" class="eyebrow text-[0.62rem] lg:text-[0.68rem] text-[#DC143C] font-semibold transition-colors">Projects</a>
+        <a href="/projects" class="eyebrow text-[0.62rem] lg:text-[0.68rem] text-[#DC143C] font-semibold transition-colors">Projects</a>
         <a href="/#contact" class="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-400 hover:text-white transition-colors">Contact</a>
         <a href="/#footer" class="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-400 hover:text-white transition-colors">Footer</a>
       </nav>
@@ -297,7 +298,7 @@
 
           <!-- 04 PROJECTS (ACTIVE) -->
           <a
-            href="/projects.html"
+            href="/projects"
             class="mobile-nav-link is-active group w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-[#DC143C]/40 bg-white/[0.06] transition-all duration-200 text-left"
           >
             <div class="flex items-center gap-3">
@@ -387,7 +388,7 @@
           </a>
         </li>
         <li>
-          <a href="/projects.html" class="side-nav-item active group flex items-center text-left py-1">
+          <a href="/projects" class="side-nav-item active group flex items-center text-left py-1">
             <span class="side-nav-num font-mono text-[0.72rem] text-[#DC143C] font-bold mr-2 tabular-nums">04</span>
             <span class="side-nav-line mr-3 h-px w-6 bg-[#DC143C]"></span>
             <span class="side-nav-label text-[0.78rem] font-bold tracking-wide text-[#DC143C]">Projects</span>
@@ -500,8 +501,9 @@
         </div>
         <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs">
           <a href="/#start" class="hover:text-white transition-colors">Start</a>
-          <a href="/projects.html" class="text-[#DC143C] hover:text-white transition-colors">Projects</a>
+          <a href="/projects" class="text-[#DC143C] hover:text-white transition-colors">Projects</a>
           <a href="/#contact" class="hover:text-white transition-colors">Contact</a>
+          <a href="https://web-by-aga.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Web by Aga ↗</a>
           <a href="https://github.com/Apisikma123" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub ↗</a>
         </div>
       </div>
@@ -522,8 +524,8 @@
         id: {
           eyebrow: "Katalog Karya Lengkap",
           title: "Semua Karya & Repositori.",
-          desc: "Eksplorasi seluruh 18 proyek perangkat lunak, sistem arsitektur web, aplikasi mobile, dan open-source code oleh Muhammad Aga Putra (@Apisikma123).",
-          catAll: "Semua (18)",
+          desc: "Eksplorasi seluruh 21 proyek perangkat lunak, sistem arsitektur web, aplikasi mobile, dan open-source code oleh Muhammad Aga Putra (@Apisikma123).",
+          catAll: "Semua (21)",
           readReadme: "Detail Proyek",
           emptyTitle: "Tidak ada proyek yang cocok",
           emptyDesc: "Coba gunakan kata kunci pencarian yang berbeda.",
@@ -533,8 +535,8 @@
         en: {
           eyebrow: "Complete Works Catalog",
           title: "All Works & Repositories.",
-          desc: "Explore all 18 software engineering systems, web architectures, mobile applications, and open-source code by Muhammad Aga Putra (@Apisikma123).",
-          catAll: "All (18)",
+          desc: "Explore all 21 software engineering systems, web architectures, mobile applications, and open-source code by Muhammad Aga Putra (@Apisikma123).",
+          catAll: "All (21)",
           readReadme: "Project Details",
           emptyTitle: "No projects matched",
           emptyDesc: "Try a different search keyword or category filter.",
@@ -723,7 +725,7 @@
           }
 
           card.innerHTML = `
-            <a href="/project.html?id=${p.id}" class="block cursor-pointer" title="${dict.readReadme} - ${p.displayName}">
+            <a href="/project/${encodeURIComponent(p.id)}" class="block cursor-pointer" title="${dict.readReadme} - ${p.displayName}">
               ${bannerHtml}
 
               <!-- Card Body -->
@@ -751,7 +753,7 @@
             <!-- Card Bottom Actions -->
             <div class="p-4 pt-3 border-t border-white/5 flex items-center justify-between font-mono text-xs gap-2.5">
               <a
-                href="/project.html?id=${p.id}"
+                href="/project/${encodeURIComponent(p.id)}"
                 class="flex-1 h-9 rounded-xl bg-white/5 hover:bg-[#DC143C] border border-white/10 hover:border-transparent text-zinc-200 hover:text-white px-3.5 transition-all inline-flex items-center justify-center gap-2 font-semibold text-xs uppercase tracking-wider touch-manipulation active:scale-95 leading-none group cursor-pointer"
               >
                 <span>${dict.readReadme}</span>

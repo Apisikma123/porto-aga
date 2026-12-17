@@ -1,16 +1,19 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
 
-# Googlebot & Google Image / Favicon Crawler Explicit Permissions
 User-agent: Googlebot
 Allow: /
 
 User-agent: Googlebot-Image
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
-# Sitemaps
 Sitemap: https://porto-aga.vercel.app/sitemap.xml

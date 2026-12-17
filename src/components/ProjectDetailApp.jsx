@@ -36,13 +36,16 @@ export default function ProjectDetailApp() {
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
 
-  const getUrlParam = (param) => {
+  const getProjectSlug = () => {
     const urlParams = new URLSearchParams(window.location.search);
-    return urlParams.get(param);
+    const qId = urlParams.get('id');
+    if (qId) return qId;
+    const match = window.location.pathname.match(/^\/project\/([^/?#]+)/);
+    return match ? decodeURIComponent(match[1]) : null;
   };
 
   useEffect(() => {
-    const projectId = getUrlParam('id') || 'foodify';
+    const projectId = getProjectSlug() || 'foodify';
 
     const loadData = async () => {
       setLoading(true);
@@ -212,7 +215,7 @@ export default function ProjectDetailApp() {
           <a href="/#start" className="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-300 hover:text-white transition-colors">Start</a>
           <a href="/#about" className="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-300 hover:text-white transition-colors">About</a>
           <a href="/#activity" className="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-300 hover:text-white transition-colors">Activity</a>
-          <a href="/projects.html" className="eyebrow text-[0.62rem] lg:text-[0.68rem] text-[#DC143C] font-semibold transition-colors">Projects</a>
+          <a href="/projects" className="eyebrow text-[0.62rem] lg:text-[0.68rem] text-[#DC143C] font-semibold transition-colors">Projects</a>
           <a href="/#contact" className="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-300 hover:text-white transition-colors">Contact</a>
           <a href="/#footer" className="eyebrow text-[0.62rem] lg:text-[0.68rem] text-zinc-300 hover:text-white transition-colors">Footer</a>
         </nav>
@@ -274,7 +277,7 @@ export default function ProjectDetailApp() {
             </a>
           </li>
           <li>
-            <a href="/projects.html" className="side-nav-item active group flex items-center text-left py-1">
+            <a href="/projects" className="side-nav-item active group flex items-center text-left py-1">
               <span className="side-nav-num font-mono text-[0.72rem] text-[#DC143C] font-bold mr-2 tabular-nums">04</span>
               <span className="side-nav-line mr-3 h-px w-6 bg-[#DC143C]"></span>
               <span className="side-nav-label text-[0.78rem] font-bold tracking-wide text-[#DC143C]">Projects</span>
@@ -312,7 +315,7 @@ export default function ProjectDetailApp() {
             <h2 className="text-2xl font-bold text-white mb-2">{dict.notFound}</h2>
             <p className="text-sm text-zinc-400 mb-8 leading-relaxed">{dict.notFoundDesc}</p>
             <a
-              href="/projects.html"
+              href="/projects"
               className="rounded-lg bg-[#DC143C] text-white px-6 py-3 font-mono text-xs uppercase tracking-wider font-semibold hover:bg-[#b01030] transition-colors inline-block"
             >
               {dict.seeAll}
@@ -336,7 +339,7 @@ export default function ProjectDetailApp() {
 
               <div className="flex items-center gap-2.5">
                 <a
-                  href="/projects.html"
+                  href="/projects"
                   className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 font-mono text-xs cursor-pointer transition-colors leading-none touch-manipulation active:scale-95"
                 >
                   <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -345,7 +348,7 @@ export default function ProjectDetailApp() {
                     <rect x="14" y="14" width="7" height="7"></rect>
                     <rect x="3" y="14" width="7" height="7"></rect>
                   </svg>
-                  <span>{lang === 'en' ? 'All Works (18)' : 'Semua Karya (18)'}</span>
+                  <span>{lang === 'en' ? 'All Works (21)' : 'Semua Karya (21)'}</span>
                 </a>
 
                 {project.liveUrl && (
@@ -650,7 +653,7 @@ export default function ProjectDetailApp() {
                   <div className="glass-card rounded-2xl p-5 border border-white/10 space-y-3">
                     <div className="flex items-center justify-between">
                       <h2 className="eyebrow text-zinc-400 text-[0.62rem] font-semibold">{dict.otherProj}</h2>
-                      <a href="/projects.html" className="text-[#DC143C] hover:text-white text-[0.62rem] uppercase">
+                      <a href="/projects" className="text-[#DC143C] hover:text-white text-[0.62rem] uppercase">
                         {dict.allProjects} ↗
                       </a>
                     </div>
@@ -658,7 +661,7 @@ export default function ProjectDetailApp() {
                       {otherProjects.map((op) => (
                         <a
                           key={op.id}
-                          href={`/project.html?id=${op.id}`}
+                          href={`/project/${encodeURIComponent(op.id)}`}
                           className="w-full text-left p-2 rounded-lg bg-white/[0.02] hover:bg-white/5 border border-white/5 hover:border-white/15 transition-all text-zinc-300 hover:text-white flex items-center justify-between group block"
                         >
                           <div className="truncate mr-2">
@@ -691,8 +694,11 @@ export default function ProjectDetailApp() {
             <a href="/#start" className="hover:text-white transition-colors">
               {dict.back}
             </a>
-            <a href="/projects.html" className="text-[#DC143C] hover:text-white transition-colors">
+            <a href="/projects" className="text-[#DC143C] hover:text-white transition-colors">
               {dict.allProjects}
+            </a>
+            <a href="https://web-by-aga.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+              Web by Aga ↗
             </a>
             <a href="/#contact" className="hover:text-white transition-colors">
               Contact

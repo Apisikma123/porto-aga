@@ -312,7 +312,7 @@ export const createFeaturedProjectCardElement = (item, idx) => {
   card.dataset.slideIndex = idx;
   card.onclick = (e) => {
     if (e.target.closest("a, button")) return;
-    window.location.href = `/project.html?id=${encodeURIComponent(item.id)}`;
+    window.location.href = `/project/${encodeURIComponent(item.id)}`;
   };
 
   let mediaHtml = "";
@@ -963,7 +963,7 @@ export const initSPAViews = async () => {
 export const openProjectDetail = async (projectId) => {
   const projectDetailEl = document.getElementById("project-detail-view");
   if (!projectDetailEl) {
-    window.location.href = "/project.html?id=" + encodeURIComponent(projectId || "foodify");
+    window.location.href = "/project/" + encodeURIComponent(projectId || "foodify");
     return;
   }
 
@@ -1179,13 +1179,13 @@ export const switchView = async (viewName, param, updateHash = true) => {
       }
       return openProjectDetail(param);
     } else {
-      window.location.href = "/project.html?id=" + encodeURIComponent(param || "foodify");
+      window.location.href = "/project/" + encodeURIComponent(param || "foodify");
       return;
     }
   }
 
   if (viewName === "all-projects") {
-    window.location.href = "/projects.html";
+    window.location.href = "/projects";
     return;
   }
 
